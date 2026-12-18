@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Constructive Chaos Labs™ — K–12 Hands-On STEM Games & Labs</title>
+  <meta name="description" content="100% digital K–12 STEM curriculum: 4 physics & logic arcade games plus 16 step-by-step messy household STEM projects." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Constructive Chaos Labs™ — Organized Mayhem, Real STEM" />
+  <meta property="og:description" content="Play 4 real physics & logic games, earn Chaos Coins, and unlock 16 messy household STEM projects. Zero ads, zero student data collected." />
+  <meta property="og:url" content="https://constructive-chaos-labs.pages.dev/" />
+  <meta property="og:image" content="https://constructive-chaos-labs.pages.dev/logo.jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="./logo.jpeg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            chaos: { bg: '#0D1117', panel: '#12151A', card: '#181D26', cyan: '#00E5FF', orange: '#FF6B00', hot: '#FF4500' },
+          },
+        },
+      },
+    };
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    body { background-color: #0d1117; color: #f1f5f9; font-family: system-ui, -apple-system, sans-serif; }
+    .blueprint-grid {
+      background-color: #0d1117;
+      background-image: linear-gradient(to right, rgba(0,229,255,.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,229,255,.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #00e5ff; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+    @media print {
+      body { background: #fff !important; color: #111827 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .no-print { display: none !important; }
+      .print-sheet { background: #fff !important; color: #111827 !important; border: 2px solid #0f172a !important; box-shadow: none !important; }
+      .print-sheet * { color: #111827 !important; border-color: #94a3b8 !important; }
+    }
+  </style>
+</head>
+<body class="blueprint-grid text-slate-100 min-h-screen antialiased selection:bg-cyan-400 selection:text-slate-950">
+  <div id="app"></div>
+  <div id="debug-box" class="hidden max-w-xl mx-auto m-4 p-4 rounded-xl bg-orange-950 border-2 border-orange-500 text-orange-100 text-xs font-mono space-y-1"></div>
+  <script>
+    function showErr(msg) {
+      var box = document.getElementById('debug-box');
+      if (box) { box.classList.remove('hidden'); var p = document.createElement('div'); p.textContent = '⚠ ' + msg; box.appendChild(p); }
+    }
+    window.addEventListener('error', function (e) {
+      showErr((e.message || 'Script Error') + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : ''));
+    });
+  </script>
+  <script src="./data.js?v=11" onerror="showErr('Failed: data.js')"></script>
+  <script src="./vault.js?v=11" onerror="showErr('Failed: vault.js')"></script>
+  <script src="./games_sm.js?v=11" onerror="showErr('Failed: games_sm.js')"></script>
+  <script src="./games_et.js?v=11" onerror="showErr('Failed: games_et.js')"></script>
+  <script src="./app_core.js?v=11" onerror="showErr('Failed: app_core.js')"></script>
+  <script src="./app_views.js?v=11" onerror="showErr('Failed: app_views.js')"></script>
+  <script src="./app_ctrl.js?v=11" onerror="showErr('Failed: app_ctrl.js')"></script>
+  <script>
+    setTimeout(function () {
+      var app = document.getElementById('app');
+      if (app && !app.innerHTML.trim()) {
+        showErr('Blank -> data:' + !!(window.CCL && window.CCL.WINGS) +
+          ' vault:' + !!(window.CCL && window.CCL.BONUS) +
+          ' games:' + !!(window.CCL && window.CCL.mountScienceGame && window.CCL.mountEngGame) +
+          ' views:' + !!(window.CCL && window.CCL.v4Views));
+      }
+    }, 1200);
+  </script>
+</body>
+</html>
